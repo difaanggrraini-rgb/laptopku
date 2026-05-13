@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ laptop.nama }} — Laptopku{% endblock %}
+
+{% block content %}
+<div class="detail-wrapper">
+  <a href="javascript:history.back()" class="back-link">← Kembali</a>
+
+  <div class="detail-card">
+    <!-- LEFT: Gambar -->
+    <div class="detail-left">
+      <div class="detail-img-wrap">
+        <img src="{{ laptop.gambar_url or 'https://via.placeholder.com/500x350?text=Laptop' }}" alt="{{ laptop.nama }}">
+      </div>
+      <div class="detail-rating">
+        <span class="stars">{{ '★' * (laptop.rating | int) }}{{ '☆' * (5 - laptop.rating | int) }}</span>
+        <strong>{{ laptop.rating }}</strong> / 5.0
+      </div>
+      {% if laptop.link_pembelian %}
+      <a href="{{ laptop.link_pembelian }}" target="_blank" class="btn-primary btn-full">🛒 Beli Sekarang</a>
+      {% endif %}
+      <button class="btn-ghost btn-full" id="favBtn" onclick="toggleFav({{ laptop.id }})">🤍 Tambah ke Favorit</button>
+    </div>
+
+    <!-- RIGHT: Info -->
+    <div class="detail-right">
+      <span class="detail-badge">{{ laptop.kategori }}</span>
+      <p class="detail-brand">{{ laptop.merek }}</p>
+      <h1 class="detail-title">{{ laptop.nama }}</h1>
+      <p class="detail-price">Rp {{ "{:,.0f}".format(laptop.harga).replace(',', '.') }}</p>
+
+      <p class="detail-desc">{{ laptop.deskripsi }}</p>
+
+      <div class="spec-table">
+        <h3>Spesifikasi Lengkap</h3>
+        <div class="spec-grid">
+          {% if laptop.prosesor %}
+          <div class="spec-row"><span class="spec-key">Prosesor</span><span class="spec-val">{{ laptop.prosesor }}</span></div>
+          {% endif %}
+          {% if laptop.ram %}
+          <div class="spec-row"><span class="spec-key">RAM</span><span class="spec-val">{{ laptop.ram }}</span></div>
+          {% endif %}
+          {% if laptop.storage %}
+          <div class="spec-row"><span class="spec-key">Storage</span><span class="spec-val">{{ laptop.storage }}</span></div>
+          {% endif %}
+          {% if laptop.gpu %}
+          <div class="spec-row"><span class="spec-key">GPU</span><span class="spec-val">{{ laptop.gpu }}</span></div>
+          {% endif %}
+          {% if laptop.sistem_operasi %}
+          <div class="spec-row"><span class="spec-key">OS</span><span class="spec-val">{{ laptop.sistem_operasi }}</span></div>
+          {% endif %}
+          {% if laptop.tahun_rilis %}
+          <div class="spec-row"><span class="spec-key">Tahun Rilis</span><span class="spec-val">{{ laptop.tahun_rilis }}</span></div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const laptopId = '{{ laptop.id }}';
+  const favBtn = document.getElementById('favBtn');
+  const favs = JSON.parse(localStorage.getItem('favorites') || '[]');
+  if (favs.includes(laptopId)) {
+    favBtn.textContent = '❤️ Sudah di Favorit';
+    favBtn.classList.add('active');
+  }
+
+  function toggleFav(id) {
+    let favs = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const sid = String(id);
+    if (favs.includes(sid)) {
+      favs = favs.filter(f => f !== sid);
+      favBtn.textContent = '🤍 Tambah ke Favorit';
+      favBtn.classList.remove('active');
+    } else {
+      favs.push(sid);
+      favBtn.textContent = '❤️ Sudah di Favorit';
+      favBtn.classList.add('active');
+    }
+    localStorage.setItem('favorites', JSON.stringify(favs));
+  }
+</script>
+{% endblock %}

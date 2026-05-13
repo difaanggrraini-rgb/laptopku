@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Masuk — Laptopku{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-logo"><span class="logo-icon">⬛</span> Laptopku</div>
+    <h2>Selamat Datang Kembali</h2>
+    <p class="auth-sub">Masuk ke akunmu untuk lanjut</p>
+
+    <form method="POST" class="auth-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Masukkan username" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Masukkan password" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Masuk</button>
+    </form>
+
+    <p class="auth-alt">Belum punya akun? <a href="{{ url_for('register') }}">Daftar sekarang</a></p>
+  </div>
+</div>
+{% endblock %}

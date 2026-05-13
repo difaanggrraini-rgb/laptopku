@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Favorit Saya — Laptopku{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>❤️ Favorit Saya</h1>
+  <p>Laptop yang sudah kamu simpan</p>
+</div>
+
+<section class="section">
+  <div class="laptop-grid" id="favGrid">
+    <div class="loading-placeholder">Memuat favorit...</div>
+  </div>
+  <div id="emptyFav" style="display:none" class="empty-state">
+    <p>Belum ada laptop di favorit kamu.</p>
+    <a href="{{ url_for('rekomendasi') }}" class="btn-primary">Cari Laptop Sekarang</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const favIds = JSON.parse(localStorage.getItem('favorites') || '[]');
+  const grid = document.getElementById('favGrid');
+  const empty = document.getElementById('emptyFav');
+
+  if (!favIds.length) {
+    grid.style.display = 'none';
+    empty.style.display = 'block';
+  } else {
+    Promise.all(favIds.map(id => fetch(`/api/laptops/${id}`).then(r => r.json())))
+      .then(laptops => {
+        laptops = laptops.filter(l => !l.error);
+        if (!laptops.length) { grid.style.display = 'none'; empty.style.display = 'block'; return; }
+        grid.innerHTML = laptops.map(l => {
+          const harga = parseInt(l.harga).toLocaleString('id-ID');
+          return `
+            <div class="laptop-card">
+              <div class="card-img-wrap">
+                <img src="${l.gambar_url || 'https://via.placeholder.com/300x200?text=Laptop'}" alt="${l.nama}" loading="lazy">
+                <span class="card-badge">${l.kategori}</span>
+              </div>
+              <div class="card-body">
+                <p class="card-brand">${l.merek}</p>
+                <h3 class="card-title">${l.nama}</h3>
+                <p class="card-price">Rp ${harga}</p>
+                <div class="card-actions">
+                  <a href="/detail/${l.id}" class="btn-primary btn-sm">Lihat Detail</a>
+                  <button class="btn-fav active" onclick="removeFav(${l.id}, this)">❤️</button>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      });
+  }
+
+  function removeFav(id, btn) {
+    let favs = JSON.parse(localStorage.getItem('favorites') || '[]');
+    favs = favs.filter(f => f !== String(id));
+    localStorage.setItem('favorites', JSON.stringify(favs));
+    btn.closest('.laptop-card').remove();
+    if (!document.querySelectorAll('.laptop-card').length) {
+      grid.style.display = 'none';
+      empty.style.display = 'block';
+    }
+  }
+</script>
+{% endblock %}

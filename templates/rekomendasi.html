@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}Rekomendasi Laptop — Laptopku{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Rekomendasi Laptop</h1>
+  <p>Filter laptop sesuai kebutuhan dan anggaran kamu</p>
+</div>
+
+<!-- FILTER BAR -->
+<section class="filter-bar">
+  <div class="filter-inner">
+    <input type="text" id="searchInput" class="filter-search" placeholder="🔍  Cari nama, merek, kategori...">
+    <div class="filter-selects">
+      <select id="filterHarga" class="filter-select">
+        <option value="">Semua Harga</option>
+        <option value="1-5">Rp 1 – 5 juta</option>
+        <option value="5-10">Rp 5 – 10 juta</option>
+        <option value="10-15">Rp 10 – 15 juta</option>
+        <option value="15plus">Rp 15 juta ke atas</option>
+      </select>
+      <select id="filterKategori" class="filter-select">
+        <option value="">Semua Kategori</option>
+        <option value="gaming">Gaming</option>
+        <option value="bisnis">Bisnis</option>
+        <option value="creator">Creator</option>
+        <option value="kantoran">Kantoran</option>
+        <option value="2in1">2-in-1</option>
+        <option value="ultrabook">Ultrabook</option>
+      </select>
+      <select id="filterMerek" class="filter-select">
+        <option value="">Semua Merek</option>
+        <option value="Lenovo">Lenovo</option>
+        <option value="Asus">Asus</option>
+        <option value="Acer">Acer</option>
+        <option value="HP">HP</option>
+        <option value="Dell">Dell</option>
+        <option value="Apple">Apple</option>
+        <option value="Samsung">Samsung</option>
+      </select>
+      <button class="btn-primary" onclick="doFilter()">Cari</button>
+      <button class="btn-ghost" onclick="resetFilter()">Reset</button>
+    </div>
+  </div>
+  <div class="filter-count"><span id="resultCount">0</span> laptop ditemukan</div>
+</section>
+
+<!-- HASIL -->
+<section class="section">
+  <div class="laptop-grid" id="laptopGrid">
+    <div class="loading-placeholder">Memuat data...</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let allData = [];
+
+  async function loadLaptops(params = {}) {
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetch('/api/laptops' + (qs ? '?' + qs : ''));
+    allData = await res.json();
+    render(allData);
+  }
+
+  function render(list) {
+    const grid = document.getElementById('laptopGrid');
+    document.getElementById('resultCount').textContent = list.length;
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state">😔 Tidak ada laptop yang cocok dengan filter ini.</div>';
+      return;
+    }
+    const favs = JSON.parse(localStorage.getItem('favorites') || '[]');
+    grid.innerHTML = list.map(l => {
+      const harga = parseInt(l.harga).toLocaleString('id-ID');
+      const isFav = favs.includes(String(l.id));
+      return `
+        <div class="laptop-card">
+          <div class="card-img-wrap">
+            <img src="${l.gambar_url || 'https://via.placeholder.com/300x200?text=Laptop'}" alt="${l.nama}" loading="lazy">
+            <span class="card-badge">${l.kategori}</span>
+          </div>
+          <div class="card-body">
+            <p class="card-brand">${l.merek}</p>
+            <h3 class="card-title">${l.nama}</h3>
+            <p class="card-price">Rp ${harga}</p>
+            <div class="card-rating">${'★'.repeat(Math.round(l.rating))}${'☆'.repeat(5-Math.round(l.rating))} <span>${l.rating}</span></div>
+            <div class="card-spec-mini">
+              ${l.prosesor ? `<span>🖥 ${l.prosesor}</span>` : ''}
+              ${l.ram ? `<span>💾 ${l.ram}</span>` : ''}
+            </div>
+            <div class="card-actions">
+              <a href="/detail/${l.id}" class="btn-primary btn-sm">Lihat Detail</a>
+              <button class="btn-fav ${isFav ? 'active' : ''}" onclick="toggleFav(${l.id}, this)">
+                ${isFav ? '❤️' : '🤍'}
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function doFilter() {
+    const q        = document.getElementById('searchInput').value.trim();
+    const harga    = document.getElementById('filterHarga').value;
+    const kategori = document.getElementById('filterKategori').value;
+    const merek    = document.getElementById('filterMerek').value;
+    const params   = {};
+    if (q)        params.q        = q;
+    if (harga)    params.harga    = harga;
+    if (kategori) params.kategori = kategori;
+    if (merek)    params.merek    = merek;
+    loadLaptops(params);
+  }
+
+  function resetFilter() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('filterHarga').value = '';
+    document.getElementById('filterKategori').value = '';
+    document.getElementById('filterMerek').value = '';
+    loadLaptops();
+  }
+
+  function toggleFav(id, btn) {
+    let favs = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const sid = String(id);
+    if (favs.includes(sid)) {
+      favs = favs.filter(f => f !== sid);
+      btn.textContent = '🤍'; btn.classList.remove('active');
+    } else {
+      favs.push(sid);
+      btn.textContent = '❤️'; btn.classList.add('active');
+      showToast('Ditambahkan ke favorit!');
+    }
+    localStorage.setItem('favorites', JSON.stringify(favs));
+  }
+
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast'; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2500);
+  }
+
+  // Support direct link with ?kategori=
+  const params = new URLSearchParams(location.search);
+  const initParams = {};
+  if (params.get('kategori')) {
+    initParams.kategori = params.get('kategori');
+    document.getElementById('filterKategori').value = params.get('kategori');
+  }
+
+  // Live search
+  document.getElementById('searchInput').addEventListener('input', function() {
+    clearTimeout(this._t);
+    this._t = setTimeout(doFilter, 350);
+  });
+
+  loadLaptops(initParams);
+</script>
+{% endblock %}

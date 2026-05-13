@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Laptopku{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="{{ url_for('index') }}" class="nav-logo">
+      <span class="logo-icon">⬛</span>Laptopku
+    </a>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Beranda</a>
+      <a href="{{ url_for('rekomendasi') }}" class="nav-link {% if request.endpoint == 'rekomendasi' %}active{% endif %}">Rekomendasi</a>
+      <a href="{{ url_for('favorites') }}" class="nav-link {% if request.endpoint == 'favorites' %}active{% endif %}">Favorit</a>
+      <a href="{{ url_for('tentang') }}" class="nav-link {% if request.endpoint == 'tentang' %}active{% endif %}">Tentang</a>
+    </div>
+    <div class="nav-auth">
+      {% if session.get('user') %}
+        <span class="nav-user">👤 {{ session.user }}</span>
+        <a href="{{ url_for('logout') }}" class="btn-ghost">Keluar</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn-ghost">Masuk</a>
+        <a href="{{ url_for('register') }}" class="btn-primary">Daftar</a>
+      {% endif %}
+    </div>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+  </nav>
+
+  <!-- FLASH MESSAGES -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for cat, msg in messages %}
+          <div class="flash flash--{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- MAIN CONTENT -->
+  <main>{% block content %}{% endblock %}</main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">⬛</span> <strong>Laptopku</strong>
+        <p>Platform rekomendasi laptop terbaik untuk semua kebutuhan Anda.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ url_for('index') }}">Beranda</a>
+        <a href="{{ url_for('rekomendasi') }}">Rekomendasi</a>
+        <a href="{{ url_for('tentang') }}">Tentang Kami</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Laptopku. Semua Hak Dilindungi.</div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.querySelector('.nav-links').classList.toggle('open');
+      document.querySelector('.nav-auth').classList.toggle('open');
+    }
+    // Auto-hide flash
+    setTimeout(() => {
+      document.querySelectorAll('.flash').forEach(el => el.style.opacity = '0');
+    }, 3500);
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,92 @@
+[
+  {
+    "nama": "Lenovo ThinkPad X1 Carbon Gen 11",
+    "merek": "Lenovo",
+    "harga": 28999000,
+    "kategori": "bisnis",
+    "deskripsi": "Lenovo ThinkPad X1 Carbon Gen 11 merupakan laptop premium yang dirancang untuk profesional bisnis. Laptop ini memiliki desain ringan dengan bodi berbahan serat karbon yang kuat, serta sertifikasi ketahanan militer (MIL-STD 810H). Ditenagai prosesor Intel Core i7 generasi ke-13, perangkat ini memberikan performa cepat dan efisien untuk multitasking, presentasi, hingga analisis data berat. Dilengkapi dengan layar WQXGA yang jernih, fitur keamanan seperti fingerprint dan TPM 2.0, serta daya tahan baterai hingga 14 jam, menjadikannya pilihan utama bagi pengguna korporat yang membutuhkan kinerja tinggi dan mobilitas maksimal.",
+    "gambar_url": "https://p1-ofp.static.pub/medias/24234111871_ThinkPad_X1_Carbon_Gen11_CT1_02.png",
+    "rating": 4.8,
+    "link_pembelian": "https://www.lenovo.com/id/in/laptops/thinkpad/x1-carbon-gen-11/",
+    "spesifikasi": {
+      "prosesor": "Intel Core i7-1355U",
+      "ram": "16GB LPDDR5",
+      "storage": "1TB SSD",
+      "gpu": "Intel Iris Xe Graphics",
+      "sistem_operasi": "Windows 11 Pro",
+      "tahun_rilis": 2024
+    }
+  },
+  {
+    "nama": "Lenovo V15 G4 IAP",
+    "merek": "Lenovo",
+    "harga": 8999000,
+    "kategori": "kantoran",
+    "deskripsi": "Lenovo V15 G4 IAP adalah laptop bisnis kelas menengah yang menawarkan kinerja efisien dengan harga terjangkau. Cocok untuk pelaku UMKM, pelajar, atau staf administrasi yang memerlukan laptop andal untuk pekerjaan produktivitas harian seperti Microsoft Office, presentasi, dan browsing. Ditenagai prosesor Intel Core i5 generasi ke-12, V15 G4 menghadirkan kecepatan stabil dengan konsumsi daya rendah. Desainnya profesional dengan layar 15,6 inci Full HD dan build quality solid. Dilengkapi juga dengan fitur keamanan dasar seperti firmware TPM dan mode privasi webcam.",
+    "gambar_url": "https://p2-ofp.static.pub/medias/24236843759_V15_G4_IAP_CT1_02.png",
+    "rating": 4.4,
+    "link_pembelian": "https://www.lenovo.com/id/in/laptops/lenovo-v15-g4-iap/",
+    "spesifikasi": {
+      "prosesor": "Intel Core i5-1235U",
+      "ram": "8GB DDR4",
+      "storage": "512GB SSD",
+      "gpu": "Intel UHD Graphics",
+      "sistem_operasi": "Windows 11 Home",
+      "tahun_rilis": 2024
+    }
+  },
+  {
+    "nama": "Lenovo IdeaPad Pro 5 16IRH8",
+    "merek": "Lenovo",
+    "harga": 16999000,
+    "kategori": "creator",
+    "deskripsi": "Lenovo IdeaPad Pro 5 16IRH8 dirancang untuk kreator digital dan profesional kreatif yang membutuhkan layar besar dan performa cepat. Dengan layar 16 inci beresolusi 2.5K 120Hz, laptop ini memberikan tampilan detail tinggi untuk editing foto, video, dan desain grafis. Ditenagai prosesor Intel Core i7 generasi ke-13 serta GPU NVIDIA RTX 3050, perangkat ini mampu menangani multitasking berat dengan lancar. Build quality solid, desain minimalis, serta keyboard ergonomis menjadikannya pilihan ideal bagi desainer, editor, dan mahasiswa kreatif.",
+    "gambar_url": "https://p4-ofp.static.pub/fes/cms/2023/06/21/z2p5y1hpy9vlmgnay6fpm16m7ubxq6z57871.png",
+    "rating": 4.6,
+    "link_pembelian": "https://www.lenovo.com/id/in/laptops/ideapad/ideapad-pro-series/IdeaPad-Pro-5-16IRH8/",
+    "spesifikasi": {
+      "prosesor": "Intel Core i7-13700H",
+      "ram": "16GB LPDDR5",
+      "storage": "1TB SSD",
+      "gpu": "NVIDIA RTX 3050",
+      "sistem_operasi": "Windows 11 Home",
+      "tahun_rilis": 2024
+    }
+  },
+  {
+    "nama": "Lenovo Yoga 7i 14 Gen 8",
+    "merek": "Lenovo",
+    "harga": 17999000,
+    "kategori": "2in1",
+    "deskripsi": "Lenovo Yoga 7i 14 Gen 8 adalah laptop 2-in-1 fleksibel yang dapat bertransformasi menjadi tablet dengan engsel 360 derajat. Didesain premium dengan bodi aluminium ramping dan layar sentuh OLED 2.8K, perangkat ini sangat cocok untuk pengguna yang mengutamakan fleksibilitas kerja dan gaya hidup mobile. Ditenagai prosesor Intel Core i7-1355U dan dukungan pena stylus, Yoga 7i ideal untuk aktivitas kreatif seperti menggambar, mencatat, maupun multitasking produktif. Laptop ini juga dibekali Dolby Vision, Dolby Atmos, serta daya tahan baterai hingga 13 jam.",
+    "gambar_url": "https://p2-ofp.static.pub/medias/24198771161_Yoga_7i_14_IAU7_CT1_01.png",
+    "rating": 4.7,
+    "link_pembelian": "https://www.lenovo.com/id/in/laptops/yoga/yoga-2-in-1/yoga-7i-14-gen-8/",
+    "spesifikasi": {
+      "prosesor": "Intel Core i7-1355U",
+      "ram": "16GB LPDDR5",
+      "storage": "1TB SSD",
+      "gpu": "Intel Iris Xe Graphics",
+      "sistem_operasi": "Windows 11 Home",
+      "tahun_rilis": 2024
+    }
+  },
+  {
+    "nama": "Lenovo Legion 5 Pro 16ARX8",
+    "merek": "Lenovo",
+    "harga": 24999000,
+    "kategori": "gaming",
+    "deskripsi": "Lenovo Legion 5 Pro 16ARX8 adalah laptop gaming tangguh dengan performa tinggi untuk gamer profesional dan kreator konten. Menggunakan prosesor AMD Ryzen 7 7840HS dan GPU NVIDIA GeForce RTX 4060, laptop ini mampu menangani game AAA maupun pekerjaan berat seperti rendering dan video editing. Layar 16 inci WQXGA 165Hz memberikan pengalaman visual memukau dengan warna akurat dan refresh rate tinggi. Dilengkapi sistem pendingin Legion ColdFront 5.0, keyboard RGB 4-zone, dan audio Nahimic, Legion 5 Pro menghadirkan keseimbangan antara kekuatan dan estetika premium.",
+    "gambar_url": "https://p1-ofp.static.pub/medias/24195301671_Legion_5_16ARH7H_CT1_01.png",
+    "rating": 4.8,
+    "link_pembelian": "https://www.lenovo.com/id/in/laptops/legion-laptops/legion-5-series/legion-5-pro-16/",
+    "spesifikasi": {
+      "prosesor": "AMD Ryzen 7 7840HS",
+      "ram": "16GB DDR5",
+      "storage": "1TB SSD",
+      "gpu": "NVIDIA GeForce RTX 4060",
+      "sistem_operasi": "Windows 11 Home",
+      "tahun_rilis": 2024
+    }
+  }
+]

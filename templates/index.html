@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Laptopku — Temukan Laptop Terbaik{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Platform Rekomendasi #1</p>
+    <h1 class="hero-title">Laptop yang Tepat<br>untuk Kamu</h1>
+    <p class="hero-sub">Filter berdasarkan harga, kategori, dan merek — temukan laptop impianmu dalam hitungan detik.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('rekomendasi') }}" class="btn-primary btn-lg">Mulai Cari Laptop →</a>
+      <a href="{{ url_for('tentang') }}" class="btn-ghost btn-lg">Tentang Kami</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num" id="countLaptop">—</span><span class="stat-label">Laptop Tersedia</span></div>
+    <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Kategori</span></div>
+    <div class="stat"><span class="stat-num">4.7★</span><span class="stat-label">Rating Rata-rata</span></div>
+  </div>
+</section>
+
+<!-- KATEGORI CEPAT -->
+<section class="section categories-section">
+  <div class="section-header">
+    <h2>Pilih Berdasarkan Kebutuhan</h2>
+    <p>Klik kategori untuk langsung filter rekomendasi</p>
+  </div>
+  <div class="category-grid">
+    <a href="{{ url_for('rekomendasi') }}?kategori=gaming" class="cat-card">
+      <span class="cat-icon">🎮</span>
+      <strong>Gaming</strong>
+      <small>Performa tinggi untuk gamer</small>
+    </a>
+    <a href="{{ url_for('rekomendasi') }}?kategori=bisnis" class="cat-card">
+      <span class="cat-icon">💼</span>
+      <strong>Bisnis</strong>
+      <small>Profesional & andal</small>
+    </a>
+    <a href="{{ url_for('rekomendasi') }}?kategori=creator" class="cat-card">
+      <span class="cat-icon">🎨</span>
+      <strong>Creator</strong>
+      <small>Editing foto, video & desain</small>
+    </a>
+    <a href="{{ url_for('rekomendasi') }}?kategori=kantoran" class="cat-card">
+      <span class="cat-icon">🖥️</span>
+      <strong>Kantoran</strong>
+      <small>Produktivitas harian</small>
+    </a>
+    <a href="{{ url_for('rekomendasi') }}?kategori=2in1" class="cat-card">
+      <span class="cat-icon">🔄</span>
+      <strong>2-in-1</strong>
+      <small>Fleksibel & touchscreen</small>
+    </a>
+    <a href="{{ url_for('rekomendasi') }}" class="cat-card cat-all">
+      <span class="cat-icon">🔍</span>
+      <strong>Semua</strong>
+      <small>Lihat seluruh koleksi</small>
+    </a>
+  </div>
+</section>
+
+<!-- LAPTOP TERPOPULER -->
+<section class="section featured-section">
+  <div class="section-header">
+    <h2>Laptop Terpopuler</h2>
+    <a href="{{ url_for('rekomendasi') }}" class="link-more">Lihat Semua →</a>
+  </div>
+  <div class="laptop-grid" id="featuredGrid">
+    <div class="loading-placeholder">Memuat data...</div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Hitung laptop
+  fetch('/api/laptops').then(r => r.json()).then(data => {
+    document.getElementById('countLaptop').textContent = data.length + '+';
+    const grid = document.getElementById('featuredGrid');
+    const top = data.slice(0, 4);
+    grid.innerHTML = top.map(l => renderCard(l)).join('');
+  });
+
+  function renderCard(l) {
+    const harga = parseInt(l.harga).toLocaleString('id-ID');
+    const favs = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const isFav = favs.includes(String(l.id));
+    return `
+      <div class="laptop-card">
+        <div class="card-img-wrap">
+          <img src="${l.gambar_url || 'https://via.placeholder.com/300x200?text=Laptop'}" alt="${l.nama}" loading="lazy">
+          <span class="card-badge">${l.kategori}</span>
+        </div>
+        <div class="card-body">
+          <p class="card-brand">${l.merek}</p>
+          <h3 class="card-title">${l.nama}</h3>
+          <p class="card-price">Rp ${harga}</p>
+          <div class="card-rating">${'★'.repeat(Math.round(l.rating))}${'☆'.repeat(5-Math.round(l.rating))} ${l.rating}</div>
+          <div class="card-actions">
+            <a href="/detail/${l.id}" class="btn-primary btn-sm">Lihat Detail</a>
+            <button class="btn-fav ${isFav ? 'active' : ''}" onclick="toggleFav(${l.id}, this)">
+              ${isFav ? '❤️' : '🤍'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function toggleFav(id, btn) {
+    let favs = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const sid = String(id);
+    if (favs.includes(sid)) {
+      favs = favs.filter(f => f !== sid);
+      btn.textContent = '🤍'; btn.classList.remove('active');
+    } else {
+      favs.push(sid);
+      btn.textContent = '❤️'; btn.classList.add('active');
+      showToast('Ditambahkan ke favorit!');
+    }
+    localStorage.setItem('favorites', JSON.stringify(favs));
+  }
+
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast'; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2500);
+  }
+
+  // Pre-fill kategori if coming from category link
+  const params = new URLSearchParams(location.search);
+  if (params.get('kategori')) {
+    window.location.href = '/rekomendasi?kategori=' + params.get('kategori');
+  }
+</script>
+{% endblock %}
